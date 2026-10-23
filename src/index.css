@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* Google Cairo Play Font (Offline Bundled ONLY) */
+@font-face {
+  font-family: 'Cairo Play';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/cairoplay-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Cairo Play';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/cairoplay-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Cairo Play';
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('/fonts/cairoplay-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* Strict Cairo Play Enforced Always */
+:root {
+  font-family: 'Cairo Play', sans-serif !important;
+  color-scheme: dark;
+
+  /* Night Mode — Dark Automotive Cockpit Palette (Electric Cyan & Obsidian Carbon) */
+  --bg-primary: #07090e;
+  --bg-surface: #0e131f;
+  --bg-subsurface: #090c14;
+  --bg-elevated: #161e30;
+  --border-subtle: #192236;
+  --border-strong: #2a3854;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Brand Primary Accent: Electric Cyan / Hyper Azure */
+  --brand-primary: #00f2fe;
+  --brand-primary-hover: #38bdf8;
+  --brand-glow: rgba(0, 242, 254, 0.25);
+  --brand-badge-bg: rgba(0, 242, 254, 0.12);
+  --brand-badge-border: rgba(0, 242, 254, 0.35);
+  --brand-btn-text: #050a12;
+
+  /* Automotive Gauge / Status Accents */
+  --accent-cyan: #00f2fe;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --scrollbar-track: #090c14;
+  --scrollbar-thumb: #192236;
+}
+
+/* Day Mode — Anti-Glare High-Contrast Daytime Palette (Frost Platinum & Deep Azure) */
+html.light, :root.light {
+  color-scheme: light;
+  --bg-primary: #f0f4f9;
+  --bg-surface: #ffffff;
+  --bg-subsurface: #e5edf7;
+  --bg-elevated: #d4e1f2;
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text-primary: #090e17;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  /* Brand Primary Accent: Deep Automotive Azure Blue */
+  --brand-primary: #0284c7;
+  --brand-primary-hover: #0369a1;
+  --brand-glow: rgba(2, 132, 199, 0.2);
+  --brand-badge-bg: rgba(2, 132, 199, 0.1);
+  --brand-badge-border: rgba(2, 132, 199, 0.3);
+  --brand-btn-text: #ffffff;
+
+  /* Automotive Gauge / Status Accents */
+  --accent-cyan: #0284c7;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #94a3b8;
+}
+
+*, *::before, *::after {
+  font-family: 'Cairo Play', sans-serif !important;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Minimum 48px touch targets for car infotainment ergonomics */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Day/Night Automotive Theme Utility Classes */
+.bg-theme-main {
+  background-color: var(--bg-primary);
+}
+
+.bg-theme-card {
+  background-color: var(--bg-surface);
+}
+
+.bg-theme-inner {
+  background-color: var(--bg-subsurface);
+}
+
+.bg-theme-elevated {
+  background-color: var(--bg-elevated);
+}
+
+.border-theme {
+  border-color: var(--border-subtle);
+}
+
+.border-theme-strong {
+  border-color: var(--border-strong);
+}
+
+.text-theme-main {
+  color: var(--text-primary);
+}
+
+.text-theme-muted {
+  color: var(--text-secondary);
+}
+
+.text-theme-dim {
+  color: var(--text-muted);
+}
+
+/* Brand Button & Accents */
+.btn-brand-primary {
+  background-color: var(--brand-primary);
+  color: var(--brand-btn-text);
+  font-weight: 800;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px -2px var(--brand-glow);
+}
+
+.btn-brand-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 20px -2px var(--brand-glow);
+}
+
+.btn-brand-primary:active {
+  transform: scale(0.98);
+}
+
+.hud-glow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 15px -3px var(--brand-glow);
+}
+
+/* Custom scrollbars tuned for touch and ambient light */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

@@ -1,0 +1,52 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="paw-cyan-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="50%" stop-color="#00c0fa" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="paw-rim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.8" />
+    </linearGradient>
+    <radialGradient id="paw-core-glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#132338" />
+      <stop offset="60%" stop-color="#0c1322" />
+      <stop offset="100%" stop-color="#060910" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Hex-Shield Badge Frame -->
+  <path
+    d="M 50 4 L 86 18 L 86 54 C 86 74, 50 94, 50 96 C 50 94, 14 74, 14 54 L 14 18 Z"
+    fill="url(#paw-core-glow)"
+    stroke="url(#paw-rim-grad)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Speedometer Arc -->
+  <path d="M 28 52 A 24 24 0 0 1 72 52" stroke="#1e3a5f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 28 52 A 24 24 0 0 1 65 32" stroke="url(#paw-cyan-grad)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Speedometer Ticks -->
+  <line x1="32" y1="52" x2="26" y2="52" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <line x1="38" y1="38" x2="33" y2="34" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <line x1="50" y1="32" x2="50" y2="26" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="62" y1="38" x2="67" y2="34" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <line x1="68" y1="52" x2="74" y2="52" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Hypercar Aerodynamic Silhouette -->
+  <path
+    d="M 33 58 C 35 48, 43 45, 50 45 C 57 45, 65 48, 67 58 L 75 62 C 74 65, 71 67, 68 67 L 32 67 C 29 67, 26 65, 25 62 Z"
+    fill="url(#paw-cyan-grad)"
+  />
+  <path d="M 39 56 C 41 50, 46 48, 50 48 C 54 48, 59 50, 61 56 Z" fill="#070b13"/>
+  <line x1="28" y1="62" x2="35" y2="62" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+  <line x1="65" y1="62" x2="72" y2="62" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Wallet Chevron Diffuser -->
+  <path d="M 36 71 L 50 82 L 64 71" stroke="url(#paw-cyan-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="62" r="2.5" fill="#ffffff" />
+</svg>
