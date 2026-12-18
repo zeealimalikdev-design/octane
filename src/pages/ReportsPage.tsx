@@ -170,7 +170,7 @@ export const ReportsPage: React.FC<ReportsPageProps> = ({
       </div>
 
       {/* KPI Overview */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         <StatCard
           label="Total Spend"
           value={expenseBreakdown.total.toLocaleString()}

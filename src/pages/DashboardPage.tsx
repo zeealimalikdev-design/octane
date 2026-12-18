@@ -121,21 +121,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Top Bar: Vehicle Badge & Period Selector */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 md:p-6 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] transition-colors">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 min-w-0">
           {vehicle?.vehicleImage ? (
             <img
               src={vehicle.vehicleImage}
               alt="Vehicle"
-              className="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border border-[var(--brand-badge-border)]"
+              className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-2xl object-cover border border-[var(--brand-badge-border)]"
             />
           ) : (
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[var(--bg-subsurface)] border border-[var(--brand-badge-border)] flex items-center justify-center p-2">
+            <div className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-2xl bg-[var(--bg-subsurface)] border border-[var(--brand-badge-border)] flex items-center justify-center p-2">
               <OctaneLogo size={46} animated={true} />
             </div>
           )}
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl md:text-2xl font-black text-[var(--text-primary)]">
+              <h1 className="text-lg sm:text-xl md:text-2xl font-black leading-tight text-[var(--text-primary)] break-words">
                 {vehicle ? `${vehicle.year} ${vehicle.make} ${vehicle.model}` : 'Welcome to OCTANE'}
               </h1>
               {vehicle?.registration && (
@@ -240,7 +240,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
           <StatCard
             label="Latest L/100 km"
             value={fuelStats.latestL100km !== null ? fuelStats.latestL100km : 'N/A'}
@@ -304,7 +304,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           <StatCard
             label="Period Total Expenses"
             value={periodBreakdown.total.toLocaleString()}
@@ -341,43 +341,43 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
         <div
           onClick={onOpenQuickAdd}
-          className="p-5 rounded-3xl bg-gradient-to-r from-[var(--brand-badge-bg)] to-sky-500/10 border border-[var(--brand-badge-border)] hover:border-[var(--brand-primary)] cursor-pointer transition-all flex items-center justify-between touch-target shadow-md shadow-black/10 hover:shadow-[var(--brand-glow)]"
+          className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-[var(--brand-badge-bg)] to-sky-500/10 border border-[var(--brand-badge-border)] hover:border-[var(--brand-primary)] cursor-pointer transition-all flex items-center justify-between gap-3 touch-target min-w-0 shadow-md shadow-black/10 hover:shadow-[var(--brand-glow)]"
         >
-          <div>
-            <div className="text-lg font-black text-[var(--brand-primary)]">+ Quick Record</div>
-            <p className="text-xs text-[var(--text-secondary)]">Log fuel, service, or expense in seconds</p>
+          <div className="min-w-0">
+            <div className="text-base sm:text-lg font-black leading-snug text-[var(--brand-primary)]">+ Quick Record</div>
+            <p className="text-xs leading-snug text-[var(--text-secondary)]">Log fuel, service, or expense in seconds</p>
           </div>
-          <div className="btn-brand-primary p-3 rounded-2xl">
+          <div className="btn-brand-primary p-3 rounded-2xl shrink-0">
             <PlusCircle className="w-6 h-6" />
           </div>
         </div>
 
         <div
           onClick={() => onNavigate('maintenance')}
-          className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-sky-500/30 hover:border-sky-500 cursor-pointer transition-all flex items-center justify-between touch-target"
+          className="p-4 sm:p-5 rounded-3xl bg-[var(--bg-surface)] border border-sky-500/30 hover:border-sky-500 cursor-pointer transition-all flex items-center justify-between gap-3 touch-target min-w-0"
         >
-          <div>
-            <div className="text-lg font-bold text-sky-500">Service Reminders</div>
-            <p className="text-xs text-[var(--text-secondary)]">
+          <div className="min-w-0">
+            <div className="text-base sm:text-lg font-bold leading-snug text-sky-500">Service Reminders</div>
+            <p className="text-xs leading-snug text-[var(--text-secondary)]">
               {reminders.allActive.length > 0
                 ? `${reminders.allActive.length} active service notifications`
                 : 'All scheduled services up to date'}
             </p>
           </div>
-          <div className="p-3 rounded-2xl bg-sky-500/10 text-sky-500 border border-sky-500/20">
+          <div className="p-3 rounded-2xl bg-sky-500/10 text-sky-500 border border-sky-500/20 shrink-0">
             <Wrench className="w-6 h-6" />
           </div>
         </div>
 
         <div
           onClick={() => onNavigate('import_export')}
-          className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer transition-all flex items-center justify-between touch-target"
+          className="p-4 sm:p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] cursor-pointer transition-all flex items-center justify-between gap-3 touch-target min-w-0"
         >
-          <div>
-            <div className="text-lg font-bold text-[var(--text-primary)]">Backup & Restore</div>
-            <p className="text-xs text-[var(--text-secondary)]">Export JSON full backup or CSV templates</p>
+          <div className="min-w-0">
+            <div className="text-base sm:text-lg font-bold leading-snug text-[var(--text-primary)]">Backup & Restore</div>
+            <p className="text-xs leading-snug text-[var(--text-secondary)]">Export JSON full backup or CSV templates</p>
           </div>
-          <div className="p-3 rounded-2xl bg-[var(--bg-subsurface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+          <div className="p-3 rounded-2xl bg-[var(--bg-subsurface)] text-[var(--text-secondary)] border border-[var(--border-subtle)] shrink-0">
             <CheckCircle className="w-6 h-6" />
           </div>
         </div>

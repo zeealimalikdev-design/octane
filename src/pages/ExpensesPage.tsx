@@ -205,7 +205,7 @@ export const ExpensesPage: React.FC<ExpensesPageProps> = ({
       </div>
 
       {/* Summary Stat Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         <StatCard
           label="Total Spending"
           value={breakdown.total.toLocaleString()}
@@ -247,13 +247,13 @@ export const ExpensesPage: React.FC<ExpensesPageProps> = ({
           value={
             costPerKm.operatingCostPerKm !== null
               ? costPerKm.operatingCostPerKm
-              : 'Insufficient mileage'
+              : 'N/A'
           }
           unit={costPerKm.operatingCostPerKm !== null ? `${currency}/km` : ''}
           subtext={
             costPerKm.distanceKm > 0
               ? `Over ${costPerKm.distanceKm.toLocaleString()} km`
-              : 'Need 2+ odometer readings'
+              : 'Insufficient mileage data'
           }
           accentColor="emerald"
         />

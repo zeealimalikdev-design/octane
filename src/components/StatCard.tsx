@@ -42,10 +42,18 @@ export const StatCard: React.FC<StatCardProps> = ({
     slate: 'text-[var(--text-secondary)] bg-[var(--bg-subsurface)]',
   };
 
+  const valueStr = String(value);
+  const valueSizeClass =
+    valueStr.length > 12
+      ? 'text-base sm:text-lg'
+      : valueStr.length > 8
+      ? 'text-lg sm:text-xl md:text-2xl'
+      : 'text-xl sm:text-2xl md:text-3xl';
+
   return (
     <div
       onClick={onClick}
-      className={`relative p-4 md:p-5 rounded-2xl bg-[var(--bg-surface)] border transition-all duration-200 ${
+      className={`relative min-w-0 overflow-hidden p-3.5 sm:p-4 md:p-5 rounded-2xl bg-[var(--bg-surface)] border transition-all duration-200 ${
         colorBorders[accentColor]
       } ${
         highlight
@@ -53,30 +61,32 @@ export const StatCard: React.FC<StatCardProps> = ({
           : 'shadow-md shadow-black/5 dark:shadow-black/40'
       } ${onClick ? 'cursor-pointer active:scale-[0.99]' : ''}`}
     >
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)] font-semibold">
+      <div className="flex items-start justify-between gap-2 mb-2 min-w-0">
+        <span className="min-w-0 text-[11px] sm:text-xs uppercase tracking-wide text-[var(--text-secondary)] font-semibold leading-snug break-words">
           {label}
         </span>
         {icon && (
-          <div className={`p-2 rounded-xl ${accentIcons[accentColor]}`}>
+          <div className={`shrink-0 p-2 rounded-xl ${accentIcons[accentColor]}`}>
             {icon}
           </div>
         )}
       </div>
 
-      <div className="flex items-baseline gap-1.5 mt-1">
-        <span className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--text-primary)] font-mono">
+      <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 mt-1 min-w-0">
+        <span
+          className={`${valueSizeClass} font-bold tracking-tight leading-tight text-[var(--text-primary)] font-mono tabular-nums break-words max-w-full`}
+        >
           {value}
         </span>
         {unit && (
-          <span className="text-sm md:text-base font-semibold text-[var(--text-secondary)]">
+          <span className="text-xs sm:text-sm font-semibold leading-tight text-[var(--text-secondary)] whitespace-nowrap">
             {unit}
           </span>
         )}
       </div>
 
       {subtext && (
-        <div className="mt-2 text-xs md:text-sm text-[var(--text-secondary)] font-medium truncate">
+        <div className="mt-2 text-[11px] sm:text-xs leading-snug text-[var(--text-secondary)] font-medium break-words">
           {subtext}
         </div>
       )}

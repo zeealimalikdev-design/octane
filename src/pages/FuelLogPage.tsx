@@ -142,7 +142,7 @@ export const FuelLogPage: React.FC<FuelLogPageProps> = ({
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         <StatCard
           label="Average Economy"
           value={summary.averageL100km !== null ? summary.averageL100km : 'N/A'}

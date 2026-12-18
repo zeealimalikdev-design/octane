@@ -96,6 +96,19 @@ html.light, :root.light {
   box-sizing: border-box;
 }
 
+html {
+  /* Calibrate root size for Cairo Play's wider, taller glyphs */
+  font-size: 15px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -104,9 +117,45 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep tabular numerals crisp inside Cairo Play where monospace classes are used */
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Prevent wide Cairo Play strings from breaking out of cards and flex items */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+p, span, div, button, a, label {
+  overflow-wrap: break-word;
+}
+
+button {
+  line-height: 1.2;
+}
+
+/* Hide scrollbars cleanly for horizontal touch rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Minimum 48px touch targets for car infotainment ergonomics */
