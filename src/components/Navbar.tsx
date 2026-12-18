@@ -150,25 +150,27 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Responsive Horizontal Bar for Infotainment screens, Tablets & Laptops */}
-      <div className="hidden md:flex 2xl:hidden overflow-x-auto px-4 py-2 bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] gap-1.5 no-scrollbar">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => onSelectTab(item.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-2 touch-target shrink-0 transition-all ${
-                isActive
-                  ? 'bg-[var(--brand-badge-bg)] text-[var(--brand-primary)] border border-[var(--brand-badge-border)] shadow-sm'
-                  : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]'
-              }`}
-            >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-[var(--brand-primary)]' : 'text-[var(--text-secondary)]'}`} />
-              <span>{item.label}</span>
-            </button>
-          );
-        })}
+      <div className="hidden md:block 2xl:hidden bg-[var(--bg-primary)] border-t border-[var(--border-subtle)]">
+        <div className="max-w-7xl mx-auto overflow-x-auto px-3 sm:px-5 py-2 no-scrollbar flex items-center justify-start lg:justify-center gap-1.5">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onSelectTab(item.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-2 touch-target shrink-0 transition-all ${
+                  isActive
+                    ? 'bg-[var(--brand-badge-bg)] text-[var(--brand-primary)] border border-[var(--brand-badge-border)] shadow-sm'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? 'text-[var(--brand-primary)]' : 'text-[var(--text-secondary)]'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Mobile Drawer */}

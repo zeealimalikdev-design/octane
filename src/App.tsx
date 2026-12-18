@@ -251,9 +251,9 @@ export function App() {
 
       {/* Toast Alert Banner */}
       {toastMessage && (
-        <div className="fixed top-20 right-4 z-50 p-4 rounded-2xl btn-brand-primary text-sm shadow-2xl animate-in slide-in-from-top-4 duration-200 flex items-center gap-2">
-          <span>✓</span>
-          <span>{toastMessage}</span>
+        <div className="fixed bottom-6 right-4 z-50 max-w-[calc(100vw-2rem)] px-4 py-3 rounded-2xl btn-brand-primary text-sm shadow-2xl flex items-center gap-2">
+          <span className="shrink-0">✓</span>
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
 
