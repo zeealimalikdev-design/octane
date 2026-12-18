@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'robots.txt', 'fonts/*.woff2', 'icons/*.svg', 'icons/*.png'],
+      includeAssets: ['favicon.png', 'favicon.ico', 'robots.txt', 'fonts/*.woff2', 'icons/*.svg', 'icons/*.png'],
       manifest: {
         name: 'OCTANE — Smart Car Wallet',
         short_name: 'OCTANE',

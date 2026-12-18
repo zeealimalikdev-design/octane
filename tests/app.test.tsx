@@ -12,8 +12,9 @@ describe('App rendering', () => {
 
   it('renders professional automotive OctaneLogo emblem and full variants', () => {
     const { container: iconContainer } = render(<OctaneLogo variant="icon" size={48} />);
-    expect(iconContainer.querySelector('svg')).toBeDefined();
-    expect(iconContainer.querySelector('linearGradient#octane-cyan-grad')).toBeDefined();
+    const img = iconContainer.querySelector('img');
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute('src')).toBe('/icons/octane-logo.png');
 
     const { getByText } = render(<OctaneLogo variant="full" size={48} />);
     expect(getByText('OCTANE')).toBeDefined();
